@@ -7,6 +7,7 @@
   --surface-color: #fff;
   --placeholder-color: #e7e7e7;
   --label-outline-color: #fff;
+  --contour-color: #000;
   --heart-fill-color: #f00;
   --content-width: clamp(375px, calc(260.56px + 30.52vw), 700px);
   --header-padding: clamp(120px, calc(117.18px + 0.75vw), 128px);

@@ -3,7 +3,7 @@
 }
 
 .like-icon .contour {
-  fill: currentColor;
+  fill: var(--contour-color);
   transition: fill 0.1s linear;
 }
 
@@ -18,35 +18,37 @@
 }
 
 @media (hover: hover) {
-  .card__icon-button:hover:not(:active) .like-icon:not(.is-liked) .core {
-    fill: currentColor;
+  .like-icon:hover:not(:active):not(.is-liked) .core {
+    fill: var(--contour-color);
     transition-delay: 0s;
   }
 
-  .card__icon-button:hover:not(:active) .like-icon:not(.is-liked) .main-body {
-    fill: currentColor;
+  .like-icon:hover:not(:active):not(.is-liked) .main-body {
+    fill: var(--contour-color);
     transition-delay: 0.05s;
   }
 }
 
-.card__icon-button:active .like-icon .core,
-.card__icon-button:active .like-icon .main-body,
+.like-icon:active .core,
+.like-icon:active .main-body,
 .like-icon.is-liked .core,
 .like-icon.is-liked .main-body {
   fill: var(--heart-fill-color);
 }
 
+.like-icon:active .core,
 .like-icon.is-liked .core {
   transition-delay: 0s;
 }
 
+.like-icon:active .main-body,
 .like-icon.is-liked .main-body {
   transition-delay: 0.05s;
 }
 
 .like-icon.is-liked .contour {
   fill: var(--heart-fill-color);
-  transition-delay: 0.06s;
+  transition: fill 0.3s linear 0.06s;
 }
 
 .like-icon .sparks {
@@ -54,7 +56,12 @@
   opacity: 0;
 }
 
-.like-icon.is-liked {
+.like-icon .heart {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.like-icon.is-liked .heart {
   animation: heart-scale 0.3s 0.1s ease-in;
 }
 
@@ -84,7 +91,7 @@
     transition: none;
   }
 
-  .like-icon.is-liked,
+  .like-icon.is-liked .heart,
   .like-icon.is-liked .sparks {
     animation: none;
   }
